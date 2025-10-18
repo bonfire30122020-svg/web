@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bonfire Club — Event Management & Food Court (Kolkata)</title>
+  <meta name="description" content="The Bonfire Club, featuring Bonfire Event Management and Bonfire Food Court. Based in Kolkata, India." />
+  <meta name="keywords" content="Bonfire Club, event management India, event management Kolkata, food court kolkata, wedding planner Kolkata, corporate events India" />
+  <meta name="theme-color" content="#0f1418" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Bonfire Club — Event Management & Food Court" />
+  <meta property="og:description" content="Based in Kolkata. From intimate weddings to delicious food experiences." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://your-domain.com" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1200&auto=format&fit=crop" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Bonfire Club — Event Management & Food Court" />
+  <meta name="twitter:description" content="Kolkata-based event management and food court under one brand." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0f1418;
+      --surface: #141b20;
+      --card: #172027;
+      --text: #e6eef6;
+      --muted: #a4b1bf;
+      --primary: #ff6b2c;   /* Ember orange */
+      --secondary: #167a6c; /* Forest teal */
+      --accent: #ffd166;
+      --border: #23313b;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+      --radius: 14px;
+    }
+    body.light {
+      --bg: #f6f9fb;
+      --surface: #ffffff;
+      --card: #ffffff;
+      --text: #0c1116;
+      --muted: #5b6b7b;
+      --border: #e6eef6;
+      --shadow: 0 12px 28px rgba(16,24,40,.08);
+    }
+    * { box-sizing: border-box }
+    html,body { margin:0; padding:0; scroll-behavior: smooth; }
+    body {
+      font-family: Inter, "Noto Sans Bengali", system-ui, -apple-system, Segoe UI, Roboto, Arial, "Helvetica Neue", sans-serif;
+      background: radial-gradient(1200px 600px at 80% -20%, rgba(255,107,44,.08), transparent 60%), var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none }
+    img, video { max-width: 100%; display: block; }
+    .container { width: min(1200px, 92%); margin: 0 auto; }
+    .btn {
+      display:inline-flex; align-items:center; gap:.6rem; cursor:pointer;
+      padding: .9rem 1.1rem; border-radius: 12px; border: 1px solid transparent;
+      font-weight: 600; transition: .2s ease; white-space: nowrap;
+    }
+    .btn-primary { background: var(--primary); color: #0b0b0b; }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .btn-ghost { background: transparent; border-color: var(--border); color: var(--text); }
+    .btn-ghost:hover { background: rgba(255,255,255,.06); }
+    .badge {
+      display:inline-block; padding: .32rem .6rem; border: 1px solid var(--border);
+      background: rgba(255,255,255,.04); border-radius: 999px; font-size: .8rem; color: var(--muted);
+    }
+    .pill { padding: .35rem .7rem; border-radius: 999px; background: rgba(22,122,108,.1); color: #8ce0d3; border: 1px solid rgba(22,122,108,.35) }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Brand Bar */
+    .brand-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: .5rem 0;
+      font-size: .9rem;
+    }
+    .brand-bar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .master-brand {
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .brand-tabs {
+      display: flex;
+      gap: .5rem;
+      background: var(--bg);
+      padding: .25rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .brand-tabs a {
+      padding: .3rem .8rem;
+      border-radius: 6px;
+      color: var(--muted);
+      transition: .2s ease;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .brand-tabs a:hover {
+      color: var(--text);
+    }
+    .brand-tabs a.active {
+      background: var(--primary);
+      color: #0b0b0b;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(255,107,44,.2);
+    }
+    @media (max-width: 680px) {
+      .brand-bar-content {
+        flex-direction: column;
+        gap: .6rem;
+      }
+    }
+
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(140%) blur(8px);
+      border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--bg) 86%, transparent);
+    }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding: .9rem 0; }
+    .brand { display:flex; align-items:center; gap:.8rem; font-weight:800; letter-spacing:.2px; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #ff844e);
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      aspect-ratio: 1/1;
+    }
+    .brand-logo img {
+      width: 100%; height: 100%;
+      object-fit: contain; object-position: 50% 50%;
+    }
+    .brand-name { font-size: 1.1rem }
+    nav ul { display:flex; gap:1rem; list-style:none; padding:0; margin:0; }
+    nav a { color: var(--muted); padding: .5rem .7rem; border-radius: 8px; }
+    nav a:hover { color: var(--text); background: rgba(255,255,255,.06); }
+    .right-actions { display:flex; align-items:center; gap:.6rem; }
+    .lang-toggle, .theme-toggle {
+      border:1px solid var(--border); background: var(--surface); color: var(--text);
+      border-radius: 10px; height: 40px; padding: 0 .75rem; display:flex; align-items:center; gap:.5rem; cursor:pointer;
+    }
+    .mobile-menu { display:none }
+    @media (max-width: 920px) {
+      nav ul { display:none }
+      .mobile-menu { display:block }
+      .mobile-drawer { display:none; position:absolute; top:68px; left:0; right:0; background: var(--surface); border-bottom:1px solid var(--border); }
+      .mobile-drawer a { display:block; padding: 1rem 4%; border-top:1px solid var(--border); color: var(--text) }
+    }
+    
+    /* Page content visibility */
+    .page-content { display: none; }
+    body.view-events #event-management-content { display: block; }
+    body.view-food-court #food-court-content { display: block; }
+
+
+    /* Generic Section Styles */
+    section { padding: 3.2rem 0; }
+    .section-head { display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; margin-bottom: 1.3rem; }
+    .section-head h2 { margin: 0; font-size: clamp(1.4rem, 3.2vw, 2rem); }
+    .sub { color: var(--muted) }
+    .grid { display:grid; gap: 1rem; }
+    .dynamic-item { position: relative; }
+
+    /* Event Page Styles */
+    .event-management-page .hero { padding: 4.5rem 0 3rem; }
+    .event-management-page .hero-wrap { display:grid; grid-template-columns: 1.1fr .9fr; gap:2rem; align-items:center; }
+    .event-management-page .hero h1 { font-size: clamp(2rem, 4.4vw, 3.3rem); line-height:1.05; margin: .6rem 0 1rem; }
+    .event-management-page .hero p { color: var(--muted); font-size: 1.05rem; }
+    .event-management-page .hero-cta { display:flex; gap:.7rem; flex-wrap: wrap; margin-top: 1.2rem }
+    .event-management-page .hero-media { position:relative; }
+    .event-management-page .hero-card { overflow:hidden; position:relative; border-radius: 16px; aspect-ratio: 16/10; border:1px solid var(--border); background: radial-gradient(1000px 400px at 0% 0%, rgba(255,209,102,.1), transparent 60%), var(--card); box-shadow: var(--shadow); }
+    .event-management-page .hero-card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+    .event-management-page .hero-stats { position:absolute; right:-12px; bottom:-12px; transform: translateY(-10px); background: var(--surface); border:1px solid var(--border); border-radius: 14px; padding:.8rem 1rem; box-shadow: var(--shadow); }
+    .event-management-page .stat { display:flex; align-items:center; gap:.6rem; color: var(--muted); font-size:.95rem }
+    .event-management-page .stat strong { color: var(--text); font-size: 1.05rem }
+    .event-management-page .g-3 { grid-template-columns: repeat(3, 1fr) }
+    .event-management-page .g-2 { grid-template-columns: repeat(2, 1fr) }
+    .event-management-page .service { padding: 1rem; display:flex; gap: .9rem; }
+    .event-management-page .icon { width: 44px; height: 44px; display:grid; place-items:center; border-radius: 12px; background: rgba(255,255,255,.06); border:1px solid var(--border); }
+    .event-management-page .service h3 { margin:.1rem 0 .2rem; font-size:1.05rem }
+    .event-management-page .service p { margin:0; color: var(--muted); font-size:.95rem }
+    .event-management-page .work { overflow:hidden }
+    .event-management-page .work img, .event-management-page .work video { width:100%; height:230px; object-fit:cover; object-position:center; border-radius: 12px; border:1px solid var(--border); background: #000; }
+    .event-management-page .work h4 { margin:.6rem 0 .2rem; }
+    .event-management-page .work .meta { color: var(--muted); font-size:.92rem }
+    .event-management-page .testimonial { padding:1rem; }
+    .event-management-page .quote { font-style: italic; }
+    .event-management-page .who { margin-top:.7rem; color: var(--muted) }
+    .event-management-page .about { display:grid; gap:1rem; grid-template-columns: .9fr 1.1fr }
+    .event-management-page .about img { border-radius: 14px; border:1px solid var(--border); width:100%; height:100%; object-fit:cover; object-position:center; }
+    .event-management-page .contact-wrap { display:grid; gap:1rem; grid-template-columns: 1.1fr .9fr }
+    .event-management-page .contact-card { padding: 1rem; }
+    .event-management-page form { display:grid; gap:.8rem }
+    .event-management-page .row { display:grid; grid-template-columns: repeat(2,1fr); gap:.8rem }
+    .event-management-page label { font-weight: 600; font-size:.95rem }
+    .event-management-page input, .event-management-page select, .event-management-page textarea { background: var(--surface); color: var(--text); border:1px solid var(--border); border-radius: 10px; padding:.8rem .9rem; width:100%; }
+    .event-management-page textarea { min-height: 120px; resize: vertical }
+    .event-management-page .map { border: none; width:100%; height: 100%; min-height: 320px; border-radius: 14px; border:1px solid var(--border) }
+    .event-management-page .wa { position: fixed; bottom: 18px; right: 18px; z-index: 60; border-radius: 999px; background: #25D366; color: #0b0b0b; padding: .8rem 1rem; font-weight: 700; box-shadow: var(--shadow); }
+    @media (max-width: 920px) { .event-management-page .hero { padding-top: 2.8rem } .event-management-page .hero-wrap { grid-template-columns: 1fr; } }
+    @media (max-width: 980px) { .event-management-page .g-3, .event-management-page .g-2 { grid-template-columns: 1fr; } .event-management-page .about { grid-template-columns: 1fr } .event-management-page .contact-wrap { grid-template-columns: 1fr } }
+    @media (max-width: 680px){ .event-management-page .row { grid-template-columns: 1fr } }
+
+    /* Food Court Page Styles */
+    .food-court-page .hero { padding: 4.5rem 0 3rem; }
+    .food-court-page .hero-wrap { display:grid; grid-template-columns: 1.1fr .9fr; gap:2rem; align-items:center; }
+    .food-court-page .hero h1 { font-size: clamp(2rem, 4.4vw, 3.3rem); line-height:1.05; margin: .6rem 0 1rem; }
+    .food-court-page .hero p { color: var(--muted); font-size: 1.05rem; }
+    .food-court-page .hero-media { position:relative; }
+    .food-court-page .hero-card { overflow:hidden; position:relative; border-radius: 16px; aspect-ratio: 16/10; border:1px solid var(--border); background: radial-gradient(1000px 400px at 0% 0%, rgba(255,209,102,.1), transparent 60%), var(--card); box-shadow: var(--shadow); }
+    .food-court-page .hero-card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+    .food-court-page .g-4 { grid-template-columns: repeat(4, 1fr) }
+    .food-court-page .g-3 { grid-template-columns: repeat(3, 1fr) }
+    .food-court-page .g-2 { grid-template-columns: repeat(2, 1fr) }
+    .food-court-page .stall { overflow:hidden }
+    .food-court-page .stall img { width:100%; height:230px; object-fit:cover; object-position:center; border-radius: 12px; border:1px solid var(--border); background: #000; }
+    .food-court-page .stall h3 { margin:.6rem 0 .2rem; }
+    .food-court-page .stall .cuisine { color: var(--muted); font-size:.92rem }
+    .food-court-page .gallery-item img { width:100%; height:250px; object-fit:cover; object-position:center; border-radius: 12px; border:1px solid var(--border); background: #000; }
+    .food-court-page .about { display:grid; gap:1rem; grid-template-columns: .9fr 1.1fr }
+    .food-court-page .about img { border-radius: 14px; border:1px solid var(--border); width:100%; height:100%; object-fit:cover; object-position:center; }
+    .food-court-page .location-wrap { display:grid; gap:1rem; grid-template-columns: 1.1fr .9fr }
+    .food-court-page .location-card { padding: 1.5rem; }
+    .food-court-page .location-card .info { display:grid; gap: .7rem; font-size: 1.05rem; }
+    .food-court-page .map { border: none; width:100%; height: 100%; min-height: 320px; border-radius: 14px; border:1px solid var(--border) }
+    @media (max-width: 980px) { .food-court-page .g-3 { grid-template-columns: repeat(2, 1fr); } .food-court-page .about { grid-template-columns: 1fr } .food-court-page .location-wrap { grid-template-columns: 1fr } }
+    @media (max-width: 920px) { .food-court-page .hero { padding-top: 2.8rem } .food-court-page .hero-wrap { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .food-court-page .g-4, .food-court-page .g-3, .food-court-page .g-2 { grid-template-columns: 1fr; } }
+
+    /* Footer */
+    footer { border-top:1px solid var(--border); margin-top: 2.2rem; }
+    .foot { display:grid; gap:1rem; padding: 1.2rem 0; grid-template-columns: 1.2fr .8fr; }
+    .foot small { color: var(--muted) }
+    @media (max-width: 720px){ .foot { grid-template-columns: 1fr } }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(12px); transition: .5s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* Edit mode */
+    #editTrigger {
+      font-size: 1.5rem; line-height: 1; cursor: pointer; user-select: none;
+      color: var(--muted); transition: color .2s; margin-right: .5rem;
+    }
+    #editTrigger:hover { color: var(--primary); }
+    #exitEditBtn { display: none; }
+    .add-btn {
+      display: none; align-items: center; justify-content: center;
+      border: 2px dashed var(--border); color: var(--muted);
+      min-height: 100px; cursor: pointer; border-radius: var(--radius);
+      transition: .2s ease; font-weight: 600;
+    }
+    .add-btn:hover { background: var(--surface); border-color: var(--primary); color: var(--primary); }
+    .delete-btn {
+      display: none; position: absolute; top: 6px; right: 6px;
+      background: #e53e3e; color: white; border: none;
+      width: 24px; height: 24px; border-radius: 50%;
+      font-weight: bold; cursor: pointer; z-index: 10;
+      line-height: 24px; text-align: center;
+    }
+    body.edit-mode #exitEditBtn { display: inline-flex; }
+    body.edit-mode .add-btn, body.edit-mode .delete-btn { display: flex; }
+    body.edit-mode [contenteditable="true"] {
+      outline: 2px dashed rgba(255,107,44,.5);
+      border-radius: 4px; padding: 2px;
+    }
+    body.edit-mode [data-editable-img], body.edit-mode [data-editable-video] {
+      outline: 3px dashed var(--primary);
+      box-shadow: 0 0 15px rgba(255, 107, 44, 0.35);
+      cursor: pointer;
+    }
+    
+    /* Password Modal & Saving Indicator */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,.6); backdrop-filter: blur(5px);
+      z-index: 100; display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden; transition: .3s ease; animation: fadeIn .3s ease forwards;
+    }
+    .modal-overlay.visible { opacity: 1; visibility: visible; }
+    .password-modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem; width: min(380px, 90%);
+      box-shadow: var(--shadow); transform: scale(.95);
+      transition: .3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      animation: modalEnter .4s .1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    .modal-overlay.visible .password-modal { transform: scale(1); }
+    .password-modal h3 { margin-top: 0; }
+    .password-modal input { margin: .5rem 0 1rem; }
+    .password-modal .btn { width: 100%; justify-content: center; }
+    .password-modal.shake { animation: shake .5s; }
+    .saving-indicator {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 101;
+      background: var(--primary); color: #0b0b0b; text-align: center;
+      padding: .4rem; font-weight: 600; font-size: .9rem;
+      transform: translateY(-100%); transition: .4s ease;
+    }
+    .saving-indicator.visible { transform: translateY(0); }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; }}
+    @keyframes modalEnter { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); }}
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); }
+    }
+  </style>
+
+</head>
+<body>
+  <!-- Brand Bar -->
+  <div class="brand-bar">
+    <div class="container brand-bar-content">
+      <div class="master-brand">Bonfire Club</div>
+      <div class="brand-tabs">
+        <a id="eventsTab">Event Management</a>
+        <a id="foodCourtTab">Food Court</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="passwordModalOverlay">
+    <div class="password-modal" id="passwordModal">
+      <h3>Enter Edit Mode</h3>
+      <p style="color: var(--muted); font-size: .9rem; margin-top: -.5rem; margin-bottom: 1rem;">Enter the password to make live changes to the website.</p>
+      <form id="passwordForm">
+        <input type="password" id="passwordInput" placeholder="Password" required>
+        <button type="submit" class="btn btn-primary">Authenticate</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="saving-indicator" id="savingIndicator">Saving...</div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-logo">
+          <!-- The 'data-editable-img' is now shared and will work correctly -->
+          <img src="" alt="Logo" data-editable-img="shared_brand_logo_img">
+        </div>
+        <div class="brand-name" data-editable-id="shared_brand_name">Bonfire</div>
+      </div>
+      <nav>
+        <ul id="mainNav">
+          <!-- Nav links will be injected by JavaScript -->
+        </ul>
+      </nav>
+      <div class="right-actions">
+        <button id="exitEditBtn" class="btn btn-primary">Save & Exit Edit Mode</button>
+        <button class="lang-toggle" id="langBtn" aria-label="Toggle language">EN | বাংলা</button>
+        <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">🌙</button>
+        <button class="mobile-menu btn-ghost" id="menuBtn">☰</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="drawer">
+        <!-- Mobile nav links will be injected by JavaScript -->
+    </div>
+  </header>
+
+  <!-- EVENT MANAGEMENT CONTENT -->
+  <div id="event-management-content" class="page-content event-management-page">
+    <a class="wa" href="https://wa.me/919XXXXXXXXX?text=Hi%20বনfire%20team%20—%20I%20want%20to%20plan%20an%20event." target="_blank" rel="noopener">WhatsApp</a>
+    <main id="home">
+      <section class="hero">
+        <div class="container hero-wrap">
+          <div>
+            <span class="badge" data-i18n="events_hero_badge">Kolkata-based event management</span>
+            <h1 data-i18n="events_hero_title">Designing unforgettable events across India</h1>
+            <p data-i18n="events_hero_sub">From intimate weddings to large-scale festivals — we plan, produce, and wow.</p>
+            <div class="hero-cta">
+              <a href="#contact" class="btn btn-primary" data-i18n="events_cta_book">Book a consultation</a>
+              <a href="#portfolio" class="btn btn-ghost" data-i18n="events_cta_view">View portfolio</a>
+            </div>
+            <div style="margin-top:1rem; display:flex; gap:.5rem; flex-wrap:wrap">
+              <span class="pill" data-i18n="events_pill1">Weddings</span>
+              <span class="pill" data-i18n="events_pill2">Corporate</span>
+              <span class="pill" data-i18n="events_pill3">Concerts & Festivals</span>
+            </div>
+          </div>
+          <div class="hero-media">
+            <div class="hero-card reveal">
+              <img src="https://images.unsplash.com/photo-1521335629791-ce4aec67dd53?q=80&w=1200&auto=format&fit=crop" alt="Event lights and stage ambiance" data-editable-img="events_hero_img">
+            </div>
+            <div class="hero-stats">
+              <div class="stat"><strong data-editable-id="events_stat_events_num">450+</strong> <span data-i18n="events_stat_events">events delivered</span></div>
+              <div class="stat"><strong data-editable-id="events_stat_rating_num">9.6/10</strong> <span data-i18n="events_stat_rating">client rating</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="services">
+        <div class="container">
+          <div class="section-head"> <h2 data-i18n="events_sec_services">Our Services</h2> <span class="sub" data-i18n="events_sec_services_sub">End-to-end planning, production, decor, and logistics.</span> </div>
+          <div class="grid g-3" id="services-grid"></div>
+        </div>
+      </section>
+      <section id="portfolio">
+        <div class="container">
+          <div class="section-head"> <h2 data-i18n="events_sec_portfolio">Featured Events</h2> <a href="#" class="btn btn-ghost" data-i18n="events_cta_allwork">See all work</a> </div>
+          <div class="grid g-3" id="portfolio-grid"></div>
+        </div>
+      </section>
+      <section id="testimonials">
+        <div class="container">
+          <div class="section-head"> <h2 data-i18n="events_sec_testimonials">Client Love</h2> <span class="sub" data-i18n="events_sec_testimonials_sub">What our clients say about working with বনfire.</span> </div>
+          <div class="grid g-3" id="testimonials-grid"></div>
+        </div>
+      </section>
+      <section id="about">
+        <div class="container">
+          <div class="section-head"> <h2 data-i18n="events_sec_about">About বনfire</h2> <span class="sub" data-i18n="events_sec_about_sub">A creative production house built to deliver wow.</span> </div>
+          <div class="about">
+            <div class="card reveal"> <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1200&auto=format&fit=crop" alt="Event team coordinating" data-editable-img="events_about_img"> </div>
+            <div class="card contact-card reveal" style="padding:1.1rem">
+              <p data-i18n="events_about_p1">We are a tight-knit team of producers, designers, and show-callers crafting memorable events from Kolkata to every corner of India.</p>
+              <p data-i18n="events_about_p2">From budgeting and permits to decor and artist management — we handle it all so you can enjoy your moment.</p>
+              <div style="display:flex; gap:.6rem; flex-wrap:wrap; margin-top:.8rem">
+                <span class="badge" data-editable-id="events_badge_years">9+ years</span>
+                <span class="badge" data-editable-id="events_badge_events">450+ events</span>
+                <span class="badge" data-editable-id="events_badge_ops">Pan-India ops</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="contact">
+        <div class="container">
+          <div class="section-head"> <h2 data-i18n="events_sec_contact">Contact & Inquiry</h2> <span class="sub" data-i18n="events_sec_contact_sub">Tell us about your event. We reply within 24 hours.</span> </div>
+          <div class="contact-wrap">
+            <div class="card contact-card reveal">
+              <form action="https://formspree.io/f/yourformid" method="POST">
+                <div class="row">
+                  <div> <label for="name" data-i18n="events_f_name">Name</label> <input id="name" name="name" placeholder="Your name" required /> </div>
+                  <div> <label for="email" data-i18n="events_f_email">Email</label> <input id="email" type="email" name="email" placeholder="your@email.com" required /> </div>
+                </div>
+                <div> <label for="msg" data-i18n="events_f_msg">Message</label> <textarea id="msg" name="message" placeholder="Tell us your vision, venue, city, guest count, timeline…"></textarea> </div>
+                <button class="btn btn-primary" type="submit" data-i18n="events_f_submit">Submit inquiry</button>
+              </form>
+              <div style="margin-top:1rem; display:grid; gap:.4rem">
+                <div data-editable-id="events_contact_address">📍 Kolkata, West Bengal, India</div>
+                <div data-editable-id="events_contact_email">✉️ hello@bonfire.events</div>
+                <div data-editable-id="events_contact_phone">📞 +91 9X XXXXXXXX</div>
+              </div>
+            </div>
+            <div class="reveal"> <iframe class="map" title="বনfire Kolkata office map" loading="lazy" src="https://www.google.com/maps?q=Kolkata,%20West%20Bengal,%20India&output=embed"></iframe> </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FOOD COURT CONTENT -->
+  <div id="food-court-content" class="page-content food-court-page">
+    <main id="home-food">
+      <section class="hero">
+        <div class="container hero-wrap">
+          <div>
+            <span class="badge" data-i18n="food_hero_badge">Kolkata's new culinary destination</span>
+            <h1 data-i18n="food_hero_title">Taste the world, right here in Kolkata.</h1>
+            <p data-i18n="food_hero_sub">A vibrant collection of curated food stalls, serving up delicious moments and unforgettable flavors.</p>
+            <div class="hero-cta" style="margin-top: 1.2rem">
+              <a href="#stalls-food" class="btn btn-primary" data-i18n="food_cta_stalls">Explore our stalls</a>
+              <a href="#location-food" class="btn btn-ghost" data-i18n="food_cta_visit">Visit us today</a>
+            </div>
+          </div>
+          <div class="hero-media">
+            <div class="hero-card reveal"> <img src="https://images.unsplash.com/photo-1579705745811-a3f_de5080f5?q=80&w=1200&auto=format&fit=crop" alt="A delicious plate of food" data-editable-img="food_hero_food_img"> </div>
+          </div>
+        </div>
+      </section>
+      <section id="stalls-food">
+        <div class="container">
+          <div class="section-head"> <h2 data-i18n="food_sec_stalls">Our Stalls</h2> <span class="sub" data-i18n="food_sec_stalls_sub">From local favorites to global delights.</span> </div>
+          <div class="grid g-3" id="stalls-grid"></div>
+        </div>
+      </section>
+      <section id="gallery-food">
+        <div class="container">
+          <div class="section-head"> <h2 data-i18n="food_sec_gallery">Food & Vibe Gallery</h2> <span class="sub" data-i18n="food_sec_gallery_sub">A snapshot of the Bonfire experience.</span> </div>
+          <div class="grid g-4" id="gallery-grid"></div>
+        </div>
+      </section>
+      <section id="vibe-food">
+        <div class="container">
+          <div class="section-head"> <h2 data-i18n="food_sec_vibe">The Bonfire Vibe</h2> <span class="sub" data-i18n="food_sec_vibe_sub">More than just a food court. It's a community.</span> </div>
+          <div class="about">
+            <div class="card reveal"> <img src="https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?q=80&w=1200&auto=format&fit=crop" alt="People enjoying food" data-editable-img="food_vibe_img"> </div>
+            <div class="card location-card reveal" style="padding:1.1rem">
+              <p data-i18n="food_vibe_p1">We believe food brings people together. Bonfire Food Court was born from a desire to create a lively, welcoming space for the people of Kolkata to connect, share stories, and enjoy fantastic food.</p>
+              <p data-i18n="food_vibe_p2">Our open-air seating, live music on weekends, and a carefully curated selection of vendors make us the perfect spot for a quick lunch, a family dinner, or a relaxed evening with friends.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="location-food">
+        <div class="container">
+          <div class="section-head"> <h2 data-i18n="food_sec_location">Location & Hours</h2> <span class="sub" data-i18n="food_sec_location_sub">Come say hi! We're waiting to serve you.</span> </div>
+          <div class="location-wrap">
+            <div class="card location-card reveal">
+              <div class="info">
+                <div data-editable-id="food_location_address">📍 123, Park Street Area, Kolkata, West Bengal</div>
+                <div data-editable-id="food_location_hours">⏰ Open Daily: 12:00 PM - 11:00 PM</div>
+                <div data-editable-id="food_location_phone">📞 +91 9X XXXXXXXX (for inquiries)</div>
+                <div data-editable-id="food_location_email">✉️ food@bonfire.club</div>
+              </div>
+            </div>
+            <div class="reveal"> <iframe class="map" title="Bonfire Food Court Kolkata map" loading="lazy" src="https://www.google.com/maps?q=Park+Street+Area,+Kolkata&output=embed"></iframe> </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="container foot">
+      <div>
+        <div class="brand" style="margin-bottom:.4rem">
+          <div id="editTrigger" title="Enable Editing">⋮</div>
+          <div class="brand-logo">
+            <!-- This logo also uses the shared key -->
+            <img src="" alt="Logo" data-editable-img="shared_brand_logo_img">
+          </div>
+          <div class="brand-name" data-editable-id="shared_brand_name">Bonfire</div>
+        </div>
+        <small>© <span id="year"></span> <span data-editable-id="shared_footer_text">Bonfire India. All rights reserved.</span></small>
+      </div>
+      <div style="display:grid; gap:.6rem; align-content:start">
+        <div style="display:flex; gap:.6rem; flex-wrap:wrap">
+          <a class="badge" href="#" aria-label="Facebook">Facebook</a>
+          <a class="badge" href="#" aria-label="Instagram">Instagram</a>
+        </div>
+        <small class="sub" data-editable-id="shared_footer_links">Privacy • Terms • Careers</small>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAbuSO0QJZxHqHGXsKIJ2sznMAaFwsePaY",
+      authDomain: "website-39415.firebaseapp.com",
+      databaseURL: "https://website-39415-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "website-39415",
+      storageBucket: "website-39415.firebasestorage.app",
+      messagingSenderId: "575372018921",
+      appId: "1:575372018921:web:33c5a0807e6a83cca29c78",
+      measurementId: "G-ZRWHS7DYHJ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // --- Core State Variables ---
+      let currentView = 'events';
+      let currentViewData = {};
+      let sharedData = {};
+      let unsubscribeViewDb = () => {};
+      const EDIT_PASSWORD = "8391911789";
+
+      // --- DOM Element References ---
+      const savingIndicator = document.getElementById('savingIndicator');
+      const passwordModalOverlay = document.getElementById('passwordModalOverlay');
+      const passwordForm = document.getElementById('passwordForm');
+      const passwordInput = document.getElementById('passwordInput');
+      const editTrigger = document.getElementById('editTrigger');
+      const exitEditBtn = document.getElementById('exitEditBtn');
+      const eventsTab = document.getElementById('eventsTab');
+      const foodCourtTab = document.getElementById('foodCourtTab');
+      const mainNav = document.getElementById('mainNav');
+      const drawerNav = document.getElementById('drawer');
+
+      // --- Navigation Link Templates ---
+      const navLinks = {
+        events: `<li><a href="#home">Home</a></li><li><a href="#services">Services</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>`,
+        'food-court': `<li><a href="#home-food">Home</a></li><li><a href="#stalls-food">Stalls</a></li><li><a href="#gallery-food">Gallery</a></li><li><a href="#location-food">Location</a></li>`
+      };
+      const mobileNavLinks = {
+        events: `<a href="#home">Home</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#contact">Contact</a>`,
+        'food-court': `<a href="#home-food">Home</a><a href="#stalls-food">Stalls</a><a href="#gallery-food">Gallery</a><a href="#location-food">Location</a>`
+      };
+
+      // --- View Switching Logic ---
+      const switchView = (view) => {
+        currentView = view;
+        document.body.className = document.body.className.replace(/view-\w+/g, '').trim();
+        document.body.classList.add(`view-${view}`);
+        eventsTab.classList.toggle('active', view === 'events');
+        foodCourtTab.classList.toggle('active', view === 'food-court');
+        mainNav.innerHTML = navLinks[view];
+        drawerNav.innerHTML = mobileNavLinks[view];
+        drawerNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => drawerNav.style.display = 'none'));
+        localStorage.setItem('bonfire-view', view);
+        initializeCmsForView(view);
+      };
+
+      // --- CMS Initialization ---
+      const initializeCmsForView = (view) => {
+        unsubscribeViewDb(); 
+        const dbNode = view === 'events' ? 'pageData' : 'foodCourtData';
+        const dbRef = ref(db, dbNode);
+        unsubscribeViewDb = onValue(dbRef, (snapshot) => {
+          currentViewData = snapshot.exists() ? snapshot.val() : getInitialData(view);
+          if (!snapshot.exists()) { set(dbRef, currentViewData); }
+          renderPageView(currentViewData, view);
+        });
+      };
+      
+      const showSavingIndicator = (isSaving) => {
+        savingIndicator.classList.toggle('visible', isSaving);
+      };
+
+      // --- Page Rendering ---
+      const renderSharedContent = (data) => {
+        Object.keys(data.content || {}).forEach(key => {
+          document.querySelectorAll(`[data-editable-id="${key}"], [data-editable-img="${key}"]`).forEach(el => {
+            if (el.tagName === 'IMG') { el.src = data.content[key]; } else { el.innerHTML = data.content[key]; }
+          });
+        });
+      };
+
+      const renderPageView = (data, view) => {
+        const contentContainer = document.getElementById(view === 'events' ? 'event-management-content' : 'food-court-content');
+        if (!contentContainer) return;
+        
+        Object.keys(data.content || {}).forEach(key => {
+          contentContainer.querySelectorAll(`[data-i18n="${key}"], [data-editable-id="${key}"], [data-editable-img="${key}"]`).forEach(el => {
+            if (el.tagName === 'IMG') { el.src = data.content[key]; } else { el.innerHTML = data.content[key]; }
+          });
+        });
+
+        const dynamicTypes = view === 'events' ? ['services', 'portfolio', 'testimonials'] : ['stalls', 'gallery'];
+        dynamicTypes.forEach(type => {
+          const grid = document.getElementById(`${type}-grid`);
+          if (!grid) return;
+          grid.innerHTML = '';
+          (data.dynamicItems?.[type] || []).forEach(item => grid.insertAdjacentHTML('beforeend', createItemHTML(type, item)));
+        });
+
+        applyImageFits(data.fit || {});
+        if (document.body.classList.contains('edit-mode')) {
+          enableEditMode();
+        }
+      };
+      
+      const createItemHTML = (type, item) => {
+        if (type === 'services') return `<div class="card service reveal dynamic-item in" data-item-id="${item.id}"><div class="icon" data-editable-id="${item.id}_icon">${item.icon}</div><div><h3 data-editable-id="${item.id}_title">${item.title}</h3><p data-editable-id="${item.id}_desc">${item.desc}</p></div></div>`;
+        if (type === 'portfolio') return item.kind === 'video' ? `<div class="work reveal dynamic-item in" data-item-id="${item.id}"><video controls data-editable-video="${item.id}_video" src="${item.video || ''}"></video><h4 data-editable-id="${item.id}_title">${item.title}</h4><div class="meta" data-editable-id="${item.id}_meta">${item.meta}</div></div>` : `<div class="work reveal dynamic-item in" data-item-id="${item.id}"><img src="${item.img}" alt="Event photo" data-editable-img="${item.id}_img"><h4 data-editable-id="${item.id}_title">${item.title}</h4><div class="meta" data-editable-id="${item.id}_meta">${item.meta}</div></div>`;
+        if (type === 'testimonials') return `<div class="card testimonial reveal dynamic-item in" data-item-id="${item.id}"><div class="quote" data-editable-id="${item.id}_quote">${item.quote}</div><div class="who" data-editable-id="${item.id}_who">${item.who}</div></div>`;
+        if (type === 'stalls') return `<div class="stall card reveal dynamic-item in" data-item-id="${item.id}"><img src="${item.img}" alt="Food stall photo" data-editable-img="${item.id}_img"><div style="padding: 0 .8rem .8rem"><h3 data-editable-id="${item.id}_name">${item.name}</h3><div class="cuisine" data-editable-id="${item.id}_cuisine">${item.cuisine}</div></div></div>`;
+        if (type === 'gallery') return `<div class="gallery-item reveal dynamic-item in" data-item-id="${item.id}"><img src="${item.img}" alt="Gallery photo" data-editable-img="${item.id}_img"></div>`;
+        return '';
+      };
+
+      // --- Edit Mode Logic ---
+      const enableEditMode = () => {
+        document.body.classList.add('edit-mode');
+        document.querySelectorAll('[data-editable-id], [data-editable-img]').forEach(el => {
+          if (el.tagName === 'IMG') {
+            makeImgEditable(el);
+            el.addEventListener('contextmenu', (e) => { e.preventDefault(); toggleFitForImage(el.dataset.editableImg); });
+          } else {
+            makeEditableText(el);
+          }
+        });
+        setupDynamicControls();
+      };
+      
+      const saveAllAndExit = () => { window.location.reload(); };
+      
+      editTrigger.addEventListener('click', () => { passwordModalOverlay.classList.add('visible'); passwordInput.focus(); });
+      passwordModalOverlay.addEventListener('click', (e) => { if (e.target === passwordModalOverlay) passwordModalOverlay.classList.remove('visible'); });
+      passwordForm.addEventListener('submit', (e) => { e.preventDefault(); if (passwordInput.value === EDIT_PASSWORD) { passwordModalOverlay.classList.remove('visible'); enableEditMode(); } else { passwordModal.classList.add('shake'); passwordInput.value = ''; setTimeout(() => passwordModal.classList.remove('shake'), 500); } });
+      exitEditBtn.addEventListener('click', saveAllAndExit);
+
+      // --- Granular Saving Logic (FIXED) ---
+      const granularSave = async (path, value) => {
+        showSavingIndicator(true);
+        try {
+          const isShared = path.startsWith('shared_');
+          const dbNode = isShared ? 'sharedData' : (currentView === 'events' ? 'pageData' : 'foodCourtData');
+          const finalPath = isShared ? `content/${path}` : `content/${path}`;
+          await set(ref(db, `${dbNode}/${finalPath}`), value);
+        } catch (e) {
+          alert("Error saving data to Firebase. Check console.");
+          console.error("Firebase write error:", e);
+        } finally {
+          setTimeout(() => showSavingIndicator(false), 300);
+        }
+      };
+
+      const makeEditableText = (el) => {
+        el.contentEditable = true;
+        el.addEventListener('blur', () => {
+          const key = el.dataset.editableId;
+          granularSave(key, el.innerHTML);
+        });
+      };
+
+      const makeImgEditable = (img) => {
+        img.addEventListener('click', () => {
+          const key = img.dataset.editableImg;
+          if (confirm("Upload image? Cancel to paste URL.")) {
+            const input = document.createElement('input'); input.type = 'file'; input.accept = 'image/*';
+            input.onchange = e => {
+              const file = e.target.files?.[0]; if (!file) return;
+              const reader = new FileReader();
+              reader.onload = async (ev) => {
+                const newSrc = String(ev.target.result); img.src = newSrc;
+                if (img.closest('.dynamic-item')) {
+                  await saveCurrentDynamicItemsToStorage();
+                } else {
+                  await granularSave(key, newSrc);
+                }
+              };
+              reader.readAsDataURL(file);
+            };
+            input.click();
+          } else {
+            const url = prompt('Enter image URL:', img.src);
+            if (url) {
+              img.src = url;
+              if (img.closest('.dynamic-item')) { saveCurrentDynamicItemsToStorage(); } else { granularSave(key, url); }
+            }
+          }
+        });
+      };
+
+      const toggleFitForImage = (key) => granularSave(`fit/${key}`, (currentData.fit?.[key] || 'cover') === 'cover' ? 'contain' : 'cover');
+
+      const setupDynamicControls = () => {
+        document.querySelectorAll('.add-btn, .delete-btn').forEach(b => b.remove());
+        document.querySelectorAll(`.view-${currentView} .dynamic-item`).forEach(item => {
+          let del = document.createElement('button'); del.className = 'delete-btn'; del.textContent = 'X';
+          del.onclick = () => { if (confirm('Delete this item?')) { item.remove(); saveCurrentDynamicItemsToStorage(); } };
+          item.appendChild(del);
+        });
+        const addBtnHTML = (text) => `<div class="add-btn">${text}</div>`;
+        if (currentView === 'events') {
+          const servicesGrid = document.getElementById('services-grid'); if(servicesGrid) { servicesGrid.insertAdjacentHTML('beforeend', addBtnHTML('+ Add Service')); servicesGrid.querySelector('.add-btn').onclick = () => addNewItem('services', servicesGrid); }
+          const portfolioGrid = document.getElementById('portfolio-grid'); if(portfolioGrid) { portfolioGrid.insertAdjacentHTML('beforeend', addBtnHTML('+ Add Photo')); portfolioGrid.insertAdjacentHTML('beforeend', addBtnHTML('+ Add Video')); const btns = portfolioGrid.querySelectorAll('.add-btn'); btns[0].onclick = () => addNewItem('portfolio-photo', portfolioGrid); btns[1].onclick = () => addNewItem('portfolio-video', portfolioGrid); }
+          const testimonialsGrid = document.getElementById('testimonials-grid'); if(testimonialsGrid) { testimonialsGrid.insertAdjacentHTML('beforeend', addBtnHTML('+ Add Testimonial')); testimonialsGrid.querySelector('.add-btn').onclick = () => addNewItem('testimonials', testimonialsGrid); }
+        } else {
+          const stallsGrid = document.getElementById('stalls-grid'); if(stallsGrid) { stallsGrid.insertAdjacentHTML('beforeend', addBtnHTML('+ Add Stall')); stallsGrid.querySelector('.add-btn').onclick = () => addNewItem('stalls', stallsGrid); }
+          const galleryGrid = document.getElementById('gallery-grid'); if(galleryGrid) { galleryGrid.insertAdjacentHTML('beforeend', addBtnHTML('+ Add Photo')); galleryGrid.querySelector('.add-btn').onclick = () => addNewItem('gallery', galleryGrid); }
+        }
+      };
+
+      const addNewItem = (type, grid) => {
+        const stamp = Date.now(); let html = '', id = '';
+        if (type === 'services') { id = `svc-${stamp}`; html = createItemHTML('services', { id, icon:'💡', title:'New Service', desc:'Describe your service.' }); }
+        if (type === 'portfolio-photo') { id = `pf-${stamp}`; html = createItemHTML('portfolio', { id, kind:'image', img:'https://via.placeholder.com/800x500?text=New+Photo', title:'New Event', meta:'City • Details' }); }
+        if (type === 'testimonials') { id = `t-${stamp}`; html = createItemHTML('testimonials', { id, quote:'“A new testimonial.”', who:'New Client' }); }
+        if (type === 'stalls') { id = `stl-${stamp}`; html = createItemHTML('stalls', { id, img:'https://via.placeholder.com/800x600?text=New+Stall', name:'New Stall Name', cuisine:'Cuisine Type' }); }
+        if (type === 'gallery') { id = `gal-${stamp}`; html = createItemHTML('gallery', { id, img:'https://via.placeholder.com/600x600?text=New+Photo' }); }
+        
+        const lastAddBtn = Array.from(grid.querySelectorAll('.add-btn')).pop();
+        if(lastAddBtn) { lastAddBtn.insertAdjacentHTML('beforebegin', html); } else { grid.insertAdjacentHTML('beforeend', html); }
+
+        const newEl = grid.querySelector(`[data-item-id="${id}"]`);
+        newEl.querySelectorAll('[data-editable-id]').forEach(makeEditableText);
+        newEl.querySelectorAll('[data-editable-img]').forEach(img => { makeImgEditable(img); img.addEventListener('contextmenu', (e) => { e.preventDefault(); toggleFitForImage(img.dataset.editableImg); }); });
+        saveCurrentDynamicItemsToStorage();
+      };
+      
+      const saveCurrentDynamicItemsToStorage = async () => {
+        const dynamicItems = {};
+        if (currentView === 'events') {
+          dynamicItems.services = Array.from(document.querySelectorAll('#services-grid .dynamic-item')).map(el => ({ id: el.dataset.itemId, icon: el.querySelector(`[data-editable-id*="_icon"]`).innerHTML, title: el.querySelector(`[data-editable-id*="_title"]`).textContent, desc: el.querySelector(`[data-editable-id*="_desc"]`).textContent }));
+          dynamicItems.portfolio = Array.from(document.querySelectorAll('#portfolio-grid .dynamic-item')).map(el => { const common = { id: el.dataset.itemId, title: el.querySelector(`[data-editable-id*="_title"]`).textContent, meta: el.querySelector(`[data-editable-id*="_meta"]`).textContent }; const img = el.querySelector('img'); return img ? { ...common, kind: 'image', img: img.src } : { ...common, kind: 'video', video: el.querySelector('video').src }; });
+          dynamicItems.testimonials = Array.from(document.querySelectorAll('#testimonials-grid .dynamic-item')).map(el => ({ id: el.dataset.itemId, quote: el.querySelector(`[data-editable-id*="_quote"]`).textContent, who: el.querySelector(`[data-editable-id*="_who"]`).textContent }));
+        } else {
+          dynamicItems.stalls = Array.from(document.querySelectorAll('#stalls-grid .dynamic-item')).map(el => ({ id: el.dataset.itemId, img: el.querySelector('img').src, name: el.querySelector(`[data-editable-id*="_name"]`).textContent, cuisine: el.querySelector(`[data-editable-id*="_cuisine"]`).textContent }));
+          dynamicItems.gallery = Array.from(document.querySelectorAll('#gallery-grid .dynamic-item')).map(el => ({ id: el.dataset.itemId, img: el.querySelector('img').src }));
+        }
+        await granularSave('dynamicItems', dynamicItems);
+      };
+
+      // --- Initial Data Objects ---
+      const getInitialData = (type) => { 
+        if (type === 'shared') return { content: { shared_brand_logo_img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiNmZjZiMmMiIGQ9Ik0xMS43NSAxM2ExIDEgMCAwIDAtLjQ3LjE2bC0uNzEuNzFBMy41MSAzLjUxIDAgMCAxIDguNjYgMTRIMThhMSAxIDAgMCAwIDAtMkg5LjYxYy4zOS0uOTEtMS4xOS0zLjM4LTEuMy0zLjg0YTMuMDggMy4wOCAwIDAgMC0yLjc2LTMuMTFBMi4zMiAyLjMyIDAgMCAwIDMgOC4yOUEzLjM1IDMuMzUgMCAwIDAgMy43MSAxMkg2LjM0YTIuNTEgMi41MSAwIDAgMSAyLjQyIDIuMTNsLjIxLjY3YTMgMyAwIDAgMCAuNzggMS4xN2ExIDEgMCAwIDAtLjI1LS4xNmExIDEgMCAwIDAtMS4xOS4yMWwtLjE0LjEzbC0uNDUuNDRhNSA1IDAgMCAwIDQuMDggMi4zN2EuMjUuMjUgMCAwIDEgMCAuNDJhNCA0IDAgMCAxLTMuMjYtMS45bC4xOC0uMTdhMyAzIDAgMCAxIDQtMi4xN2wxLjgtLjA1YTMuMTQgMy4xNCAwIDAgMCAyLjQ1LTQuMDdDMTguNCA2LjgxIDE2LjE3IDUgMTYgNWwtMS4xNC4yNmMtLjM5LjA5LS43NC4yNi0xLjA1LjQ5Yy0uMzEuMjMtLjU0LjU0LS42Ny44OWMtLjIuNTQtLjMxIDEuNDItLjExIDIuMTFjLjIuNjguNTkgMS4xOCAxIDEuNDhjLjQxLjMuOS40MyAxLjM4LjQzSDE1YS4yNS4yNSAwIDAgMSAwIC41aC0yLjM5Yy0uNzgtLjA1LTEuNDgtLjQtMi0uOTdaIi8+PC9zdmc+', shared_brand_name: 'বনfire', shared_footer_text: 'Bonfire India. All rights reserved.', shared_footer_links: 'Privacy • Terms' } };
+        if (type === 'events') { return { content: { events_hero_title: "Designing unforgettable events" }, fit: { events_hero_img: 'cover' }, dynamicItems: { services: [], portfolio: [], testimonials: [] } }; } 
+        return { content: { food_hero_title: "Taste the world, right here" }, fit: { food_hero_food_img: 'cover' }, dynamicItems: { stalls: [], gallery: [] } }; 
+      };
+
+      // --- Standard Helper Functions ---
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const menuBtn = document.getElementById('menuBtn'); if (menuBtn) menuBtn.addEventListener('click', () => { drawerNav.style.display = drawerNav.style.display === 'block' ? 'none' : 'block'; });
+      const io = new IntersectionObserver((entries)=>{ entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }) }, { threshold:.08 }); document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+      const themeBtn = document.getElementById('themeBtn'); const setTheme = t => { document.body.classList.toggle('light', t === 'light'); localStorage.setItem('theme', t); themeBtn.textContent = t === 'light' ? '☀️' : '🌙'; }; setTheme(localStorage.getItem('theme') || 'dark'); themeBtn.addEventListener('click', () => setTheme(document.body.classList.contains('light') ? 'dark' : 'light'));
+      const applyImageFits = (fits) => { document.querySelectorAll('[data-editable-img]').forEach(img => { const key = img.dataset.editableImg; img.style.objectFit = (fits && fits[key]) || 'cover'; img.style.objectPosition = '50% 50%'; }); };
+      
+      // --- Initial Page Load ---
+      onValue(ref(db, 'sharedData'), (snapshot) => {
+        sharedData = snapshot.exists() ? snapshot.val() : getInitialData('shared');
+        if (!snapshot.exists()) { set(ref(db, 'sharedData'), sharedData); }
+        renderSharedContent(sharedData);
+      });
+      eventsTab.addEventListener('click', () => switchView('events'));
+      foodCourtTab.addEventListener('click', () => switchView('food-court'));
+      const savedView = localStorage.getItem('bonfire-view') || 'events';
+      switchView(savedView);
+    });
+  </script>
+</body>
+</html>
